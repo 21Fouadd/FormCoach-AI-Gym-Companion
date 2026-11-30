@@ -4,6 +4,7 @@ import '../services/auth_service.dart';
 import '../services/backend_config.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import 'face_id_enroll_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -57,7 +58,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (mounted) {
         setState(() {
           _serverStatus =
-              'Connected! Squat: ${models['squat'] ?? 'OK'} | Push: ${models['push'] ?? 'OK'} | Face ID: ${faceOk ? 'Ready' : 'Loading'}';
+              'Connected! Squat: ${models['squat'] ?? 'OK'} | Curl: ${models['curl'] ?? 'OK'} | Push: ${models['push'] ?? 'OK'} | Face ID: ${faceOk ? 'Ready' : 'Loading'}';
         });
       }
     } catch (e) {
@@ -66,6 +67,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _open3AngleFaceId(String defaultName) async {
+    final res = await Navigator.push<Map<String, dynamic>>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => FaceIdEnrollScreen(
+          name: defaultName,
+          age: int.tryParse(_ageCtrl.text) ?? 22,
+          heightCm: double.tryParse(_heightCtrl.text) ?? 178,
+          weightKg: double.tryParse(_weightCtrl.text) ?? 75,
+        ),
+      ),
+    );
+    if (res != null && mounted) {
+      final u = res['user'] as Map? ?? {};
+      final pred = res['fitness_prediction'] as Map? ?? {};
+      final angles = (res['enrolled_angles'] as List?)?.join(', ') ?? '3 angles';
+      setState(() {
+        _faceStatus =
+            'Enrolled ${u['name']} ($angles)! AI Level: ${u['fitness_level']} (${pred['predicted_by'] ?? 'SmartFit'})';
+      });
     }
   }
 
@@ -246,10 +270,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: FilledButton.icon(
                         onPressed: _busy
                             ? null
-                            : () => _enrollFace(
-                                ImageSource.camera, user?.name ?? 'Athlete'),
+                            : () => _open3AngleFaceId(user?.name ?? 'Athlete'),
                         icon: const Icon(Icons.face_retouching_natural),
-                        label: const Text('Enroll Face Camera'),
+                        label: const Text('3-Angle Live Face ID'),
                       ),
                     ),
                     const SizedBox(width: 8),

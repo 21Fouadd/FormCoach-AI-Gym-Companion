@@ -7,9 +7,9 @@ class BackendConfig {
   static const String _keyUrl = 'fc_backend_url';
   static const String _keyVoice = 'fc_voice_cues';
 
-  /// Default points to laptop on local Wi-Fi; switch to http://10.0.2.2:8000
-  /// in Profile when running inside an Android Emulator.
-  static String baseUrl = 'http://192.168.1.3:8000';
+  /// Default points to host laptop from Android Emulator (http://10.0.2.2:8000);
+  /// switch to your laptop's Wi-Fi IP in Profile when testing on a physical phone.
+  static String baseUrl = 'http://10.0.2.2:8000';
   static bool voiceEnabled = true;
 
   static Future<void> load() async {
@@ -66,6 +66,8 @@ class BackendConfig {
     required double weightKg,
     String fitnessLevel = 'Auto',
     required String photoPath,
+    String? photoLeftPath,
+    String? photoRightPath,
   }) async {
     final req = http.MultipartRequest(
       'POST',
@@ -78,7 +80,14 @@ class BackendConfig {
       ..fields['fitness_level'] = fitnessLevel
       ..files.add(await http.MultipartFile.fromPath('photo', photoPath));
 
-    final streamed = await req.send().timeout(const Duration(seconds: 20));
+    if (photoLeftPath != null && photoLeftPath.isNotEmpty) {
+      req.files.add(await http.MultipartFile.fromPath('photo_left', photoLeftPath));
+    }
+    if (photoRightPath != null && photoRightPath.isNotEmpty) {
+      req.files.add(await http.MultipartFile.fromPath('photo_right', photoRightPath));
+    }
+
+    final streamed = await req.send().timeout(const Duration(seconds: 25));
     final body = await streamed.stream.bytesToString();
     final json = jsonDecode(body) as Map<String, dynamic>;
     if (streamed.statusCode != 200) {

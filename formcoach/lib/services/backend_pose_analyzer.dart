@@ -25,6 +25,8 @@ class BackendPoseAnalyzer implements PoseAnalyzer {
   StreamController<FrameAnalysis>? _liveController;
   DateTime _lastSpokenAt = DateTime.fromMillisecondsSinceEpoch(0);
   bool _ttsReady = false;
+  bool _frameInFlight = false;
+  DateTime _lastFrameSentAt = DateTime.fromMillisecondsSinceEpoch(0);
 
   /// Populated after [analyzeVideo] finishes when the backend rendered an annotated MP4.
   String? lastAnnotatedVideoUrl;
@@ -96,6 +98,7 @@ class BackendPoseAnalyzer implements PoseAnalyzer {
 
       _wsSub = channel.stream.listen(
         (raw) {
+          _frameInFlight = false;
           try {
             final data = jsonDecode(raw as String) as Map<String, dynamic>;
             if (data['type'] != 'frame_result') return;
@@ -106,7 +109,7 @@ class BackendPoseAnalyzer implements PoseAnalyzer {
             final isBad = verdict.toLowerCase() == 'incorrect';
 
             final issues = <FormIssue>[
-              for (final c in cues.take(2))
+              for (final c in cues.take(3))
                 FormIssue(
                   c,
                   isBad
@@ -210,13 +213,21 @@ class BackendPoseAnalyzer implements PoseAnalyzer {
     return controller.stream;
   }
 
-  /// Sends a JPEG camera frame over the active WebSocket connection.
+  /// Sends a JPEG camera frame over the active WebSocket connection (with backpressure).
   void sendFrameBytes(Uint8List jpegBytes) {
     final ch = _channel;
     if (ch == null || jpegBytes.isEmpty) return;
+    final now = DateTime.now();
+    if (_frameInFlight && now.difference(_lastFrameSentAt).inMilliseconds < 2500) {
+      return;
+    }
+    _frameInFlight = true;
+    _lastFrameSentAt = now;
     try {
       ch.sink.add(jsonEncode({'frame_b64': base64Encode(jpegBytes)}));
-    } catch (_) {}
+    } catch (_) {
+      _frameInFlight = false;
+    }
   }
 
   /// Signals the backend to save the live workout set to SQLite.

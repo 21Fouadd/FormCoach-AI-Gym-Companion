@@ -168,9 +168,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('omar@gym.com'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Sign out'), 200,
-          scrollable: find.descendant(
-              of: find.byType(ProfileScreen),
-              matching: find.byType(Scrollable)));
+          scrollable: find
+              .descendant(
+                  of: find.byType(ProfileScreen),
+                  matching: find.byType(Scrollable))
+              .first);
       await tester.ensureVisible(find.text('Sign out'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Sign out'));
