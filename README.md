@@ -6,18 +6,20 @@ Real-time computer-vision gym trainer combining **MediaPipe Pose 3D+2D kinematic
 
 ---
 
-## Production Model Benchmarks (5-Fold Subject-Grouped CV)
+## Production Model Benchmarks (5-Fold Subject-Grouped CV · 100% MediaPipe-RGB)
 
-| Exercise | Production Model | Datasets | Reps / Groups | OOF Macro F1 | ROC-AUC |
+| Exercise | Deployed Model | Training Dataset (MediaPipe RGB) | Reps / Subjects | OOF Macro F1 | ROC-AUC |
 | :--- | :--- | :--- | :---: | :---: | :---: |
-| **Bicep Curl** | **Unified Ensemble (`RF+HGB+SVM`)** (#1) | NgoQuocBao1010 | 441 / 77 | **0.9818** | **0.9946** |
-| **Lunge** | **Unified Ensemble (`RF+HGB+SVM`)** | UI-PRMD + NgoQuocBao1010 | 576 / 96 | **0.9302** | **0.9815** |
-| **Arm Abduction** | **Unified Ensemble (`RF+HGB+SVM`)** | UI-PRMD (Savitzky-Golay) | 144 / 10 | **0.9268** | **0.9784** |
-| **Squat** | **Unified Ensemble (`RF+HGB+SVM`)** (#1) | UI-PRMD | 178 / 10 | **0.9267** | **0.9204** |
+| **Bicep Curl** | **Unified Ensemble (`RF+HGB+SVM`)** (#1) | NgoQuocBao1010 | 441 / 77 groups | **0.9818** | **0.9946** |
+| **Lunge** | Random Forest | REHAB24-6 | 165 / 8 | **0.6774** | **0.7062** |
+| **Arm Abduction** | Random Forest | REHAB24-6 | 178 / 9 | **0.6741** | **0.7486** |
+| **Squat** | Random Forest (#1 of 10 models) | Mendeley + REHAB24-6 | 35 subj | **0.6656** | **0.7147** |
 | **Push-Up** | Random Forest *(Deep+RF Ensemble #1: `0.6606`)* | Mendeley + REHAB24-6 | 35 subj | **0.6444** | **0.7015** |
 | **Shoulder Press** | **Unified Ensemble (`RF+HGB+SVM`)** | Mendeley | 2,065 / 25 | **0.5898** | **0.6471** |
 | **Bent-Over Row** | Calibrated Biomechanical Analyzer | Live Kinematics | — | Real-Time | — |
 | **Athlete Profile AI** | SmartFit Random Forest (#1) | SmartFit (1,000 athletes) | 1,000 | **0.4589** | — |
+
+> **Engineering Finding (Sensor Domain Shift):** We also benchmarked 3D Kinect skeletons (**UI-PRMD**, achieving `0.9267` F1 on Squat and `0.9302` F1 on Lunge), but live webcam testing revealed severe Kinect-to-RGB sensor domain shift (`p=0.88` false faults on clean RGB squats). Deploying 100% MediaPipe-RGB models eliminated false faults (`p=0.16` on clean squats) while accurately catching real form errors.
 
 ---
 

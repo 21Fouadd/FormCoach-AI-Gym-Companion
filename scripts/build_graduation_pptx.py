@@ -116,12 +116,12 @@ def generate_leaderboard_chart(csv_path: Path, title: str, highlight_model: str,
 def generate_all6_rf_chart(out_png: Path) -> None:
     """Plots OOF Macro F1 and ROC-AUC across all 6 deployed production models."""
     ex_specs = [
-        ("shoulder", "Shoulder Press (Ensemble)\n(25 subj · 2,065 reps)"),
-        ("push", "Push-Up (RF)\n(35 subj · Multi-View)"),
-        ("squat", "Squat (Ensemble)\n(UI-PRMD · 178 reps)"),
-        ("arm_abduction", "Arm Abduction (Ensemble)\n(UI-PRMD · 144 reps)"),
-        ("lunge", "Lunge (Ensemble)\n(UI-PRMD+Ngo · 576 reps)"),
-        ("curl", "Bicep Curl (Ensemble)\n(NgoQuocBao · 441 reps)"),
+        ("shoulder", "Shoulder Press (Ensemble)\n(Mendeley · 2,065 reps)"),
+        ("push", "Push-Up (RF / Deep+RF)\n(35 subj · Multi-View)"),
+        ("squat", "Squat (RF · 10-Model #1)\n(35 subj · Multi-View)"),
+        ("arm_abduction", "Arm Abduction (RF)\n(REHAB24-6 · RGB)"),
+        ("lunge", "Lunge (RF)\n(REHAB24-6 · RGB)"),
+        ("curl", "Bicep Curl (Ensemble #1)\n(NgoQuocBao · 441 reps)"),
     ]
     labels, f1s, aucs = [], [], []
     for ex_key, disp in ex_specs:
@@ -427,7 +427,7 @@ def build_deck() -> None:
     smartfit_png = ASSETS_DIR / "smartfit_cv.png"
     collage_png = ASSETS_DIR / "demo_frames_collage.png"
 
-    generate_leaderboard_chart(squat_csv, "Squat (UI-PRMD) — Subject-Grouped OOF Benchmark (232 Reps)", "Random Forest", squat_png)
+    generate_leaderboard_chart(squat_csv, "Squat — 10-Model OOF Benchmark (Mendeley + REHAB24-6, 35 Subj)", "Random Forest", squat_png)
     generate_leaderboard_chart(push_csv, "Push-Up — 10-Model OOF Benchmark (Mendeley + REHAB24-6)", "Ensemble", push_png)
     generate_all6_rf_chart(all6_rf_png)
     generate_smartfit_chart(smartfit_png)
@@ -475,7 +475,7 @@ def build_deck() -> None:
     pt2.font.color.rgb = CYAN
 
     add_kpi_tile(s1, 0.85, 4.05, 2.75, 1.15, "7 + Auto", "6/7 ML + Stage-1 AI", EMERALD)
-    add_kpi_tile(s1, 3.85, 4.05, 2.75, 1.15, "0.93–0.98 F1", "Curl · Lunge · Squat · Abd", CYAN)
+    add_kpi_tile(s1, 3.85, 4.05, 2.75, 1.15, "0.982 Curl", "100% MediaPipe-RGB ML", CYAN)
     add_kpi_tile(s1, 6.85, 4.05, 2.75, 1.15, "3-Angle ID", "YuNet + SFace Biometric HUD", AMBER)
     add_kpi_tile(s1, 9.85, 4.05, 2.75, 1.15, "Web + Flutter", "FastAPI WS & TTS Coach", EMERALD)
 
@@ -695,18 +695,18 @@ def build_deck() -> None:
 
     # === SLIDE 8: SQUAT RESULTS ===
     s8 = prs.slides.add_slide(blank)
-    add_header(s8, "07 · Experimental Results — Squat", "Upgraded Squat Benchmark (UI-PRMD · Unified Ensemble #1)", 8)
+    add_header(s8, "07 · Experimental Results — Squat", "Squat 10-Model Benchmark (35 Subjects · Multi-View MediaPipe RGB)", 8)
     s8.shapes.add_picture(str(squat_png), Inches(0.55), Inches(1.28), width=Inches(8.35))
-    add_kpi_tile(s8, 9.15, 1.30, 3.63, 1.05, "0.9267 F1", "#1 Winner: RF + HistGB + SVM", EMERALD)
-    add_kpi_tile(s8, 9.15, 2.50, 3.63, 1.05, "92.7% Acc", "0.9204 ROC-AUC (Unseen Subjects)", CYAN)
+    add_kpi_tile(s8, 9.15, 1.30, 3.63, 1.05, "0.6656 F1", "#1 Winner: Random Forest (RGB)", EMERALD)
+    add_kpi_tile(s8, 9.15, 2.50, 3.63, 1.05, "0.7147 ROC-AUC", "67.9% Acc on Unseen Subjects", CYAN)
     add_card(
-        s8, 9.15, 3.75, 3.63, 3.00, "Key Takeaways (Squat)",
+        s8, 9.15, 3.75, 3.63, 3.00, "Key Engineering Finding",
         [
-            "Soft-Voting Ensemble (RF+HistGB+SVM) ranked #1 at 0.9267 F1 (+1.13% over single RF 0.9154).",
-            "Upgraded from 0.6656 F1 (earlier 35-subj Mendeley+REHAB baseline) via UI-PRMD 3D kinematics.",
-            "Pure scikit-learn CPU ensemble runs live with zero TensorFlow overhead.",
+            "Random Forest ranked #1 (0.6656 F1) over 9 models incl. BiLSTM+Attn (0.6374) & LightGBM (0.6607).",
+            "Kinect UI-PRMD hit 0.9267 F1 offline, but live RGB tests revealed sensor domain shift (p=0.88 false faults).",
+            "Deploying 100% MediaPipe-RGB models cut false faults to p=0.16 on clean squats while catching shallow reps!",
         ],
-        AMBER, body_size=11.2,
+        AMBER, body_size=11.0,
     )
 
     # === SLIDE 9: PUSH-UP RESULTS ===
@@ -727,25 +727,25 @@ def build_deck() -> None:
 
     # === SLIDE 10: FINAL MODEL SELECTION & ALL-6 DEPLOYMENT ===
     s10 = prs.slides.add_slide(blank)
-    add_header(s10, "09 · Final Model Selection", "Unified Soft-Voting Ensemble (RF + HistGB + SVM) Deployed Live", 10)
+    add_header(s10, "09 · Final Model Selection", "100% MediaPipe-RGB Production Models + Hybrid Cue Fusion", 10)
     s10.shapes.add_picture(str(all6_rf_png), Inches(0.55), Inches(1.28), width=Inches(7.70))
     add_card(
-        s10, 8.42, 1.28, 4.36, 2.75, "Why Unified Soft-Voting Ensemble?",
+        s10, 8.42, 1.28, 4.36, 2.75, "Deployed Production Models (Zero Sensor Shift)",
         [
-            "Combines 3 diverse families (Random Forest + HistGradientBoosting + SVM-RBF) in pure scikit-learn.",
-            "Beat single RF across all 4 upgraded exercises: Curl (0.9818), Lunge (0.9302, +7.7% vs RF), Arm Abduction (0.9268), Squat (0.9267).",
-            "Push-Up (0.6444 RF / 0.6606 Deep+RF) & Shoulder (0.5873 RF) run live on CPU.",
+            "Unified Ensemble (RF+HGB+SVM): Bicep Curl (0.9818 F1, 0.9946 AUC) & Shoulder Press (0.5898 F1).",
+            "MediaPipe-RGB Random Forest: Squat (0.6656 #1), Lunge (0.6774), Arm Abduction (0.6741), Push-Up (0.6444).",
+            "Savitzky-Golay smoothing + Hybrid ML/Biomechanical fusion + angle-specific TTS cues.",
         ],
-        EMERALD, body_size=11.2,
+        EMERALD, body_size=11.0,
     )
     add_card(
-        s10, 8.42, 4.20, 4.36, 2.56, "Per-Exercise vs. Single Universal Model",
+        s10, 8.42, 4.20, 4.36, 2.56, "Key Ablation: Kinect vs. RGB Domain Shift",
         [
-            "We also tested 1 Universal Model across all exercises (0.9055 overall F1).",
-            "Per-exercise Unified Ensemble beat it by +9.25% on Lunge (0.8283 vs 0.7358) & +3.45% on Curl (0.9771 vs 0.9426).",
-            "Proves 1 unified architecture with per-exercise weights maximizes accuracy.",
+            "We benchmarked Kinect UI-PRMD (0.83–0.93 F1) & a Single Universal 1-Model (0.9055 F1).",
+            "Live webcam tests proved MediaPipe-RGB per-exercise models generalize far better to real users.",
+            "All 6 models run in pure scikit-learn on CPU with zero GPU requirement.",
         ],
-        AMBER, body_size=11.2,
+        AMBER, body_size=11.0,
     )
 
     # === SLIDE 11: BIOMETRIC ATHLETE IDENTITY ===
