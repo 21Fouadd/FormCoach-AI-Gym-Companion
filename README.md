@@ -10,12 +10,12 @@ Real-time computer-vision gym trainer combining **MediaPipe Pose 3D+2D kinematic
 
 | Exercise | Deployed Model | Training Dataset (MediaPipe RGB) | Reps / Subjects | OOF Macro F1 | ROC-AUC |
 | :--- | :--- | :--- | :---: | :---: | :---: |
-| **Bicep Curl** | **Unified Ensemble (`RF+HGB+SVM`)** (#1) | NgoQuocBao1010 | 441 / 77 groups | **0.9818** | **0.9946** |
-| **Lunge** | Random Forest | REHAB24-6 | 165 / 8 | **0.6774** | **0.7062** |
-| **Arm Abduction** | Random Forest | REHAB24-6 | 178 / 9 | **0.6741** | **0.7486** |
-| **Squat** | Random Forest (#1 of 10 models) | Mendeley + REHAB24-6 | 35 subj | **0.6656** | **0.7147** |
-| **Push-Up** | Random Forest *(Deep+RF Ensemble #1: `0.6606`)* | Mendeley + REHAB24-6 | 35 subj | **0.6444** | **0.7015** |
-| **Shoulder Press** | **Unified Ensemble (`RF+HGB+SVM`)** | Mendeley | 2,065 / 25 | **0.5898** | **0.6471** |
+| **Bicep Curl** | **Random Forest** (#1) | NgoQuocBao1010 | 439 / 77 groups | **0.9748** | **0.9951** |
+| **Lunge** | **Random Forest** | REHAB24-6 | 165 / 8 | **0.6774** | **0.7062** |
+| **Arm Abduction** | **Random Forest** | REHAB24-6 | 178 / 9 | **0.6741** | **0.7486** |
+| **Squat** | **Random Forest** (#1 of 10 models) | Mendeley + REHAB24-6 | 35 subj | **0.6656** | **0.7147** |
+| **Push-Up** | **Random Forest** *(Deep+RF Ensemble #1: `0.6606`)* | Mendeley + REHAB24-6 | 35 subj | **0.6444** | **0.7015** |
+| **Shoulder Press** | **Random Forest** *(SVM-RBF #1: `0.6205`)* | Mendeley | 1,961 / 25 | **0.5873** | **0.6535** |
 | **Bent-Over Row** | Calibrated Biomechanical Analyzer | Live Kinematics | — | Real-Time | — |
 | **Athlete Profile AI** | SmartFit Random Forest (#1) | SmartFit (1,000 athletes) | 1,000 | **0.4589** | — |
 

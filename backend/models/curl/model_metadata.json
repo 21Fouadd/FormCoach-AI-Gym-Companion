@@ -1,8 +1,8 @@
 {
   "exercise": "curl",
-  "winner_model": "Unified Ensemble (RF+HGB+SVM)",
-  "best_tabular_model": "Unified Ensemble (RF+HGB+SVM)",
-  "threshold": 0.44,
+  "winner_model": "Random Forest",
+  "best_tabular_model": "Random Forest",
+  "threshold": 0.47,
   "sequence_length": 32,
   "features": [
     "left_elbow",
@@ -34,48 +34,44 @@
     27,
     28
   ],
-  "total_reps": 441,
+  "datasets": [
+    "",
+    "NgoQuocBao1010_BicepCurl"
+  ],
+  "total_reps": 439,
   "unique_subjects": 77,
   "leaderboard": [
     {
-      "Model": "Unified Ensemble (RF+HGB+SVM)",
-      "Family": "Ensemble",
-      "OOF Macro F1": 0.9818,
-      "Accuracy": 0.9819,
-      "Balanced Acc": 0.9818,
-      "ROC-AUC": 0.9946
-    },
-    {
-      "Model": "Stacking Ensemble (RF+HGB+SVM->LR)",
-      "Family": "Ensemble",
-      "OOF Macro F1": 0.9749,
-      "Accuracy": 0.9751,
-      "Balanced Acc": 0.9743,
-      "ROC-AUC": 0.9943
-    },
-    {
-      "Model": "HistGradientBoosting",
+      "Model": "Random Forest",
       "Family": "Tabular",
-      "OOF Macro F1": 0.9749,
-      "Accuracy": 0.9751,
-      "Balanced Acc": 0.9745,
-      "ROC-AUC": 0.9902
+      "OOF Macro F1": 0.9748,
+      "Accuracy": 0.9749,
+      "Balanced Acc": 0.9738,
+      "ROC-AUC": 0.9951
+    },
+    {
+      "Model": "LightGBM",
+      "Family": "Tabular",
+      "OOF Macro F1": 0.9748,
+      "Accuracy": 0.9749,
+      "Balanced Acc": 0.9741,
+      "ROC-AUC": 0.9921
     },
     {
       "Model": "SVM (RBF)",
       "Family": "Tabular",
-      "OOF Macro F1": 0.9636,
-      "Accuracy": 0.9637,
-      "Balanced Acc": 0.9644,
-      "ROC-AUC": 0.9933
+      "OOF Macro F1": 0.9703,
+      "Accuracy": 0.9704,
+      "Balanced Acc": 0.971,
+      "ROC-AUC": 0.9946
     },
     {
-      "Model": "Random Forest",
+      "Model": "XGBoost",
       "Family": "Tabular",
-      "OOF Macro F1": 0.9634,
-      "Accuracy": 0.9637,
-      "Balanced Acc": 0.9619,
-      "ROC-AUC": 0.9934
+      "OOF Macro F1": 0.9565,
+      "Accuracy": 0.9567,
+      "Balanced Acc": 0.9558,
+      "ROC-AUC": 0.9926
     }
   ]
 }

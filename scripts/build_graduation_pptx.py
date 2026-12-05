@@ -116,12 +116,12 @@ def generate_leaderboard_chart(csv_path: Path, title: str, highlight_model: str,
 def generate_all6_rf_chart(out_png: Path) -> None:
     """Plots OOF Macro F1 and ROC-AUC across all 6 deployed production models."""
     ex_specs = [
-        ("shoulder", "Shoulder Press (Ensemble)\n(Mendeley · 2,065 reps)"),
-        ("push", "Push-Up (RF / Deep+RF)\n(35 subj · Multi-View)"),
+        ("shoulder", "Shoulder Press (RF)\n(Mendeley · 1,961 reps)"),
+        ("push", "Push-Up (RF)\n(35 subj · Multi-View)"),
         ("squat", "Squat (RF · 10-Model #1)\n(35 subj · Multi-View)"),
         ("arm_abduction", "Arm Abduction (RF)\n(REHAB24-6 · RGB)"),
         ("lunge", "Lunge (RF)\n(REHAB24-6 · RGB)"),
-        ("curl", "Bicep Curl (Ensemble #1)\n(NgoQuocBao · 441 reps)"),
+        ("curl", "Bicep Curl (RF · #1)\n(NgoQuocBao · 439 reps)"),
     ]
     labels, f1s, aucs = [], [], []
     for ex_key, disp in ex_specs:
@@ -151,7 +151,7 @@ def generate_all6_rf_chart(out_png: Path) -> None:
     ax.set_yticklabels(labels, fontsize=8.4, color="#E2E8F0", fontweight="bold")
     ax.set_xlim(0.0, 1.14)
     ax.set_xlabel("Subject-Grouped 5-Fold Cross-Validation Score", fontsize=9.2, color="#94A3B8")
-    ax.set_title("Deployed Production Models Across 6 Exercises (Unified Ensemble + RF)", fontsize=10.6, fontweight="bold", color="#F8FAFC", loc="left", pad=10)
+    ax.set_title("Unified Random Forest Deployed Across All 6 Trained Exercises", fontsize=10.8, fontweight="bold", color="#F8FAFC", loc="left", pad=10)
     ax.tick_params(axis="x", colors="#94A3B8", labelsize=8.4)
     ax.grid(axis="x", color="#1E293B", linestyle="--", linewidth=0.7, alpha=0.8)
     ax.set_axisbelow(True)
@@ -475,7 +475,7 @@ def build_deck() -> None:
     pt2.font.color.rgb = CYAN
 
     add_kpi_tile(s1, 0.85, 4.05, 2.75, 1.15, "7 + Auto", "6/7 ML + Stage-1 AI", EMERALD)
-    add_kpi_tile(s1, 3.85, 4.05, 2.75, 1.15, "0.982 Curl", "100% MediaPipe-RGB ML", CYAN)
+    add_kpi_tile(s1, 3.85, 4.05, 2.75, 1.15, "Unified RF", "100% MediaPipe-RGB ML", CYAN)
     add_kpi_tile(s1, 6.85, 4.05, 2.75, 1.15, "3-Angle ID", "YuNet + SFace Biometric HUD", AMBER)
     add_kpi_tile(s1, 9.85, 4.05, 2.75, 1.15, "Web + Flutter", "FastAPI WS & TTS Coach", EMERALD)
 
@@ -727,14 +727,14 @@ def build_deck() -> None:
 
     # === SLIDE 10: FINAL MODEL SELECTION & ALL-6 DEPLOYMENT ===
     s10 = prs.slides.add_slide(blank)
-    add_header(s10, "09 · Final Model Selection", "100% MediaPipe-RGB Production Models + Hybrid Cue Fusion", 10)
+    add_header(s10, "09 · Final Model Selection", "Unified Production Model: Random Forest Across All Exercises", 10)
     s10.shapes.add_picture(str(all6_rf_png), Inches(0.55), Inches(1.28), width=Inches(7.70))
     add_card(
-        s10, 8.42, 1.28, 4.36, 2.75, "Deployed Production Models (Zero Sensor Shift)",
+        s10, 8.42, 1.28, 4.36, 2.75, "One Unified Model Family: Random Forest",
         [
-            "Unified Ensemble (RF+HGB+SVM): Bicep Curl (0.9818 F1, 0.9946 AUC) & Shoulder Press (0.5898 F1).",
-            "MediaPipe-RGB Random Forest: Squat (0.6656 #1), Lunge (0.6774), Arm Abduction (0.6741), Push-Up (0.6444).",
-            "Savitzky-Golay smoothing + Hybrid ML/Biomechanical fusion + angle-specific TTS cues.",
+            "Deployed live across all 6 trained exercises: Curl (0.9748 #1), Lunge (0.6774), Abduction (0.6741), Squat (0.6656 #1), Push-Up (0.6444), Shoulder (0.5873) + SmartFit.",
+            "100% MediaPipe-RGB trained with Savitzky-Golay smoothing & hybrid angle-specific voice cues.",
+            "Pure scikit-learn CPU inference (~39–55 ms/rep) with zero GPU overhead.",
         ],
         EMERALD, body_size=11.0,
     )
