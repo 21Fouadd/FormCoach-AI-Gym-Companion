@@ -175,6 +175,8 @@ class BackendPoseAnalyzer implements PoseAnalyzer {
                 athleteMeta: athleteMeta,
                 personBox: personBox,
                 detectedExercise: data['exercise'] as String?,
+                primaryAngle: (data['primary_angle'] as num?)?.toDouble(),
+                modelUsed: data['model_used'] as String?,
               ));
             }
           } catch (_) {}

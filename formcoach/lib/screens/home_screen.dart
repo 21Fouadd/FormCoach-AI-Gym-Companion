@@ -3,6 +3,7 @@ import '../services/auth_service.dart';
 import '../data/mock_data.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import 'live_ai_trainer_screen.dart';
 import 'profile_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -112,9 +113,14 @@ class HomeScreen extends StatelessWidget {
             Expanded(
               child: _QuickAction(
                 icon: Icons.videocam_outlined,
-                title: 'Live form check',
-                subtitle: 'Camera + rep counter',
-                onTap: () => onNavigate(1),
+                title: 'Live AI Detector',
+                subtitle: 'Auto-detect + real-time cues',
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const LiveAiTrainerScreen(),
+                  ),
+                ),
               ),
             ),
             const SizedBox(width: 12),

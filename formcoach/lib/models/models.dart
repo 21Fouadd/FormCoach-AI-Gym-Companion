@@ -36,6 +36,8 @@ class FrameAnalysis {
   final String? athleteMeta;
   final List<double>? personBox;
   final String? detectedExercise;
+  final double? primaryAngle;
+  final String? modelUsed;
 
   const FrameAnalysis({
     required this.reps,
@@ -47,6 +49,8 @@ class FrameAnalysis {
     this.athleteMeta,
     this.personBox,
     this.detectedExercise,
+    this.primaryAngle,
+    this.modelUsed,
   });
 
   static const empty = FrameAnalysis(reps: 0, formScore: 0, phase: 'Ready');

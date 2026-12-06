@@ -3,6 +3,7 @@ import '../data/mock_data.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import 'live_ai_trainer_screen.dart';
 import 'live_session_screen.dart';
 
 class ExercisePickerScreen extends StatefulWidget {
@@ -31,6 +32,43 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
         const SizedBox(height: 4),
         const Text('Prop your phone up so your full body is in frame.',
             style: TextStyle(color: AppColors.textDim)),
+        const SizedBox(height: AppSpace.md),
+        Panel(
+          color: AppColors.accent,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const LiveAiTrainerScreen()),
+          ),
+          child: const Row(
+            children: [
+              Icon(Icons.sensors, color: AppColors.onAccent, size: 30),
+              SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Live AI Workout Detector',
+                      style: TextStyle(
+                        color: AppColors.onAccent,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      'Auto-detects exercise, counts reps & speaks cues live',
+                      style: TextStyle(
+                        color: AppColors.onAccent,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: AppColors.onAccent),
+            ],
+          ),
+        ),
         const SizedBox(height: AppSpace.md),
         SizedBox(
           height: 40,

@@ -34,7 +34,8 @@ if not "!BOOT!"=="1" (
     goto waitboot
 )
 
-echo [3/3] Launching FormCoach app on Pixel 6...
+echo [3/3] Forwarding port 8000 and launching FormCoach app on Pixel 6...
+"%SDK%\platform-tools\adb.exe" reverse tcp:8000 tcp:8000 >nul 2>&1
 if exist "%~dp0formcoach\build\app\outputs\flutter-apk\app-debug.apk" (
     "%SDK%\platform-tools\adb.exe" install -r "%~dp0formcoach\build\app\outputs\flutter-apk\app-debug.apk" >nul 2>&1
 )
