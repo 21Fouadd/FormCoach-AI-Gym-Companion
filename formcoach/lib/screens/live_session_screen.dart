@@ -227,12 +227,14 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
   Widget _cameraLayer() {
     final c = _camera;
     if (c != null && c.value.isInitialized) {
-      return FittedBox(
-        fit: BoxFit.cover,
-        child: SizedBox(
-          width: c.value.previewSize?.height ?? 1,
-          height: c.value.previewSize?.width ?? 1,
-          child: CameraPreview(c),
+      return Center(
+        child: FittedBox(
+          fit: BoxFit.contain,
+          child: SizedBox(
+            width: c.value.previewSize?.height ?? 1,
+            height: c.value.previewSize?.width ?? 1,
+            child: CameraPreview(c),
+          ),
         ),
       );
     }

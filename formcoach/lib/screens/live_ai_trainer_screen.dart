@@ -103,6 +103,11 @@ class _LiveAiTrainerScreenState extends State<LiveAiTrainerScreen> {
       imageFormatGroup: ImageFormatGroup.jpeg,
     );
     await ctrl.initialize();
+    // Set minimum zoom level for widest possible field of view
+    try {
+      final minZoom = await ctrl.getMinZoomLevel();
+      await ctrl.setZoomLevel(minZoom);
+    } catch (_) {}
     if (!mounted) {
       await ctrl.dispose();
       return;
@@ -250,14 +255,36 @@ class _LiveAiTrainerScreenState extends State<LiveAiTrainerScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // 1. Full-screen static camera preview (NEVER rebuilds on AI frame ticks!)
+          // 1. Full wide-angle uncropped camera preview + aligned skeleton overlay
+          // Using BoxFit.contain (instead of cover) preserves the full laptop-webcam FOV!
           if (_cameraReady && _cam != null && _cam!.value.isInitialized)
-            FittedBox(
-              fit: BoxFit.cover,
-              child: SizedBox(
-                width: _cam!.value.previewSize?.height ?? 3,
-                height: _cam!.value.previewSize?.width ?? 4,
-                child: CameraPreview(_cam!),
+            Center(
+              child: FittedBox(
+                fit: BoxFit.contain,
+                child: SizedBox(
+                  width: _cam!.value.previewSize?.height ?? 3,
+                  height: _cam!.value.previewSize?.width ?? 4,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      CameraPreview(_cam!),
+                      if (_running)
+                        RepaintBoundary(
+                          child: ValueListenableBuilder<FrameAnalysis>(
+                            valueListenable: _frameNotifier,
+                            builder: (_, frame, __) => CustomPaint(
+                              painter: _LiveHudPainter(
+                                landmarks: frame.landmarks,
+                                personBox: frame.personBox,
+                                isBad: frame.issues
+                                    .any((i) => i.severity == Severity.bad),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
             )
           else
@@ -280,21 +307,6 @@ class _LiveAiTrainerScreenState extends State<LiveAiTrainerScreen> {
                     style: const TextStyle(color: AppColors.textDim),
                   ),
                 ],
-              ),
-            ),
-
-          // 2. Isolated RepaintBoundary skeleton + bounding-box overlay
-          if (_running)
-            RepaintBoundary(
-              child: ValueListenableBuilder<FrameAnalysis>(
-                valueListenable: _frameNotifier,
-                builder: (_, frame, __) => CustomPaint(
-                  painter: _LiveHudPainter(
-                    landmarks: frame.landmarks,
-                    personBox: frame.personBox,
-                    isBad: frame.issues.any((i) => i.severity == Severity.bad),
-                  ),
-                ),
               ),
             ),
 
