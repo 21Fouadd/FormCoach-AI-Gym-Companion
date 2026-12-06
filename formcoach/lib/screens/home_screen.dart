@@ -72,13 +72,19 @@ class HomeScreen extends StatelessWidget {
               const Text('Back Squat, Lunge, Deadlift  -  45 min',
                   style: TextStyle(color: AppColors.onAccent)),
               const SizedBox(height: 18),
-              FilledButton(
+              FilledButton.icon(
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.onAccent,
                   foregroundColor: AppColors.accent,
                 ),
-                onPressed: () => onNavigate(1),
-                child: const Text('Start session'),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const LiveAiTrainerScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.sensors),
+                label: const Text('Start Live AI Trainer'),
               ),
             ],
           ),

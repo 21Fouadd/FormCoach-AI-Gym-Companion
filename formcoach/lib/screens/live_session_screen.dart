@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import '../models/models.dart';
@@ -54,7 +55,7 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
         orElse: () => cams.first,
       );
       final controller =
-          CameraController(cam, ResolutionPreset.high, enableAudio: false);
+          CameraController(cam, ResolutionPreset.low, enableAudio: false);
       await controller.initialize();
       if (!mounted) {
         await controller.dispose();
@@ -88,6 +89,9 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
         try {
           final xfile = await c.takePicture();
           final bytes = await xfile.readAsBytes();
+          try {
+            await File(xfile.path).delete();
+          } catch (_) {}
           backend.sendFrameBytes(bytes);
         } catch (_) {
         } finally {
@@ -180,7 +184,9 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
         children: [
           _cameraLayer(),
           if (_started)
-            CustomPaint(painter: SkeletonPainter(_frame.landmarks)),
+            RepaintBoundary(
+              child: CustomPaint(painter: SkeletonPainter(_frame.landmarks)),
+            ),
           // Top and bottom gradients keep the HUD readable on any background.
           const Positioned(
             top: 0,

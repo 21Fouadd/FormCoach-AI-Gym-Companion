@@ -7,9 +7,9 @@ class BackendConfig {
   static const String _keyUrl = 'fc_backend_url';
   static const String _keyVoice = 'fc_voice_cues';
 
-  /// Default points to host laptop from Android Emulator (http://10.0.2.2:8000);
-  /// switch to your laptop's Wi-Fi IP in Profile when testing on a physical phone.
-  static String baseUrl = 'http://10.0.2.2:8000';
+  /// Default uses http://127.0.0.1:8000 (works automatically with `adb reverse tcp:8000 tcp:8000`);
+  /// switch to http://10.0.2.2:8000 or your laptop's Wi-Fi IP in Profile if needed.
+  static String baseUrl = 'http://127.0.0.1:8000';
   static bool voiceEnabled = true;
 
   static Future<void> load() async {

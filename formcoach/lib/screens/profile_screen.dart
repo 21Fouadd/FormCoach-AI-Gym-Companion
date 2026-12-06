@@ -210,16 +210,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   spacing: 8,
                   children: [
                     ActionChip(
+                      label: const Text('Localhost (ADB)'),
+                      onPressed: _busy
+                          ? null
+                          : () => _saveAndTestServer('http://127.0.0.1:8000'),
+                    ),
+                    ActionChip(
+                      label: const Text('Emulator'),
+                      onPressed: _busy
+                          ? null
+                          : () => _saveAndTestServer('http://10.0.2.2:8000'),
+                    ),
+                    ActionChip(
                       label: const Text('Wi-Fi IP'),
                       onPressed: _busy
                           ? null
                           : () => _saveAndTestServer('http://192.168.1.3:8000'),
-                    ),
-                    ActionChip(
-                      label: const Text('Android Emulator'),
-                      onPressed: _busy
-                          ? null
-                          : () => _saveAndTestServer('http://10.0.2.2:8000'),
                     ),
                   ],
                 ),
